@@ -4,6 +4,17 @@ Global, agent-agnostic instructions for any AI coding assistant. This file is th
 canonical source; each agent's expected instructions file (e.g. `~/.claude/CLAUDE.md`)
 is symlinked to it.
 
+## Git worktree placement
+
+Create every git worktree as a sibling directory of the repository's
+existing checkouts (for zaino: `/home/nattyb/src/zingolabs/zainos/<name>`
+beside `dev/`), never under `/tmp`, a session scratchpad, or any other
+temporary filesystem. Temporary filesystems defeat `git worktree move`
+(cross-device link errors), vanish on reboot, and hide in-progress work
+from the user. Name the directory after the branch or purpose
+(`pr1402`, `stable`), and remove the worktree with `git worktree remove`
+when its work has landed.
+
 ## Human-readable commands
 
 Every shell command you propose to run must be human-readable — the user reads
