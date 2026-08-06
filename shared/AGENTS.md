@@ -4,6 +4,13 @@ Global, agent-agnostic instructions for any AI coding assistant. This file is th
 canonical source; each agent's expected instructions file (e.g. `~/.claude/CLAUDE.md`)
 is symlinked to it.
 
+## Sub-agent model
+
+When delegating work to sub-agents (background agents, workflow agents, or any
+spawned delegate), run them on Claude Opus 5 (model id `claude-opus-5`) rather
+than the session's default model, unless I direct otherwise for a specific
+task.
+
 ## Git worktree placement
 
 Create every git worktree as a sibling directory of the repository's
@@ -14,6 +21,17 @@ temporary filesystem. Temporary filesystems defeat `git worktree move`
 from the user. Name the directory after the branch or purpose
 (`pr1402`, `stable`), and remove the worktree with `git worktree remove`
 when its work has landed.
+
+## Ask before background tasks (system-wide policy, 2026-08-06)
+
+Never spin off a background task without asking me first. This covers
+explicitly backgrounded shells, background agents and delegates, and
+any long-running command that will exceed the foreground timeout and
+be moved to the background automatically. Before starting such work,
+state what would run and how long it is likely to take, and wait for
+my approval. Prefer splitting long verification into short foreground
+steps — per-crate checks, single test binaries — that finish inside
+the timeout.
 
 ## Human-readable commands
 
@@ -49,6 +67,22 @@ without scrolling back. The recap states:
 If the reply was interrupted or the work is partially applied, the recap
 must say exactly what is applied, what is verified, and what is neither.
 
+## Report a session role beside the model
+
+Every agent session maintains a "role" — a short kebab-case phrase, at
+most about forty characters, synthesized from the session's last two
+tasks — so the status line can label the session beside the model name
+(the `statusline-role.rs` command renders `[role] Model · workspace`).
+Register the role at session start, and update it whenever the working
+focus shifts enough that the old phrase no longer describes the last
+two tasks. Write it as an entry in `~/.claude/session-roles.json`, a
+`{"<session-id>": "<role>"}` map keyed by `$CLAUDE_CODE_SESSION_ID`,
+merging with the existing map rather than overwriting it (concurrent
+sessions share the file); a project-scoped role may instead go in the
+project's `.agent-plans/session-roles.json`, which the status line also
+consults. The `clear-session-role.rs` SessionEnd hook removes the entry
+when the session ends, so never rely on stale entries as history.
+
 ## Written English style
 
 Apply the guidance of Strunk and White's *The Elements of Style* to all
@@ -74,6 +108,35 @@ and ADRs.
   a complete sentence.
 - State what the change does and why in declarative sentences. Name
   the issues, specs, and ADRs the change serves.
+
+### Pull request text: ASD-STE100 layer (2026-08-05)
+
+All PR-bound text — titles, description bodies, and drafted review
+replies — additionally follows these ASD-STE100 principles. The layer
+applies only where it does not conflict with the rules above; Strunk
+and White wins any conflict. Commit messages are not PR-bound text and
+keep only the rules above.
+
+- Keep sentences short: at most about twenty words for an instruction
+  and twenty-five for a descriptive sentence. Split a long sentence
+  into two; never compress it into fragments.
+- State one instruction or one fact per sentence.
+- Use one term per concept. Never vary a word for style, and use the
+  repo's canonical glossary terms where they exist.
+- Break a cluster of more than three nouns into prepositional phrases.
+
+## Documentation in code (system-wide policy, 2026-07-29; amended 2026-08-05)
+
+Only doc-test-tested code goes in doc-comments, with one exception. A
+doc-comment may also carry at most one plain sentence of prose, and
+that sentence must not reference ADRs, issues, or any other document.
+Implementation changes SHOULD include *checked* doc-tests where
+feasible — examples the toolchain actually compiles and runs
+(`cargo test --doc`; never `ignore` or `no_run`). Beyond the
+one-sentence allowance, NO OTHER COMMENTS: longer prose doc-comments,
+inline `//` commentary, and module headers are added only during
+review, as their own change; they are never included in
+implementation.
 
 ## Scripting language preference
 
@@ -111,6 +174,9 @@ have to install it to run the code.
 - Every Rust source file must forbid unsafe code: put `#![forbid(unsafe_code)]`
   at the crate top (before the first `use`). `forbid` — not `deny` — so it can't
   be locally overridden.
+- Never name a file `mod.rs`. Use the Rust 2018 layout: a module with
+  children lives in `<name>.rs` beside its `<name>/` directory. This applies
+  to every file created or renamed, in every repo.
 
 ## Tooling preferences
 
@@ -184,8 +250,13 @@ Use `rg` (ripgrep) instead of `grep` in every case — it is faster, respects
 `.gitignore`, and has saner defaults. If `rg` is missing, install it with
 `cargo install ripgrep`.
 
-Never pass `-rn` (or any short-flag cluster containing `r`) to `rg`. In
-ripgrep, `-r` is `--replace`, not grep's `--recursive`, so `-rn` parses as
-`--replace n` and silently rewrites every match to the literal letter "n".
-ripgrep recurses by default; use `rg -n PATTERN` instead, and write
-`--replace` out in full on the rare occasion you actually mean it.
+## Domain facts
+
+### Zcash: Ironwood
+
+Ironwood is the NU6.3 network upgrade of the Zcash chain. It carries
+its own consensus branch ID, but it is not a new blockchain: the chain
+remains Zcash. Never describe Ironwood as a chain, network, or coin.
+"The Ironwood pool" names the shielded value pool the upgrade
+introduces, and "ironwood-activated" describes the Zcash chain once the
+upgrade's activation height has passed.
