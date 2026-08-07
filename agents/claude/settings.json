@@ -1,5 +1,12 @@
 {
-  "model": "claude-fable-5[1m]",
+  "permissions": {
+    "deny": [
+      "mcp__linear-server__authenticate",
+      "mcp__linear-server__complete_authentication"
+    ],
+    "defaultMode": "auto"
+  },
+  "model": "opus[1m]",
   "disableClaudeAiConnectors": true,
   "hooks": {
     "SessionStart": [
@@ -22,6 +29,10 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/undo-rename-zellij-pane.rs"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/clear-session-role.rs"
           }
         ]
       }
@@ -48,8 +59,8 @@
   },
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true,
-    "github@claude-plugins-official": true,
-    "clangd-lsp@claude-plugins-official": true
+    "github@claude-plugins-official": false,
+    "clangd-lsp@claude-plugins-official": false
   },
   "effortLevel": "high",
   "tui": "fullscreen"
