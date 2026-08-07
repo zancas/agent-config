@@ -51,19 +51,43 @@ it before approving, so optimize the command for a human, not just the shell.
 The goal: a person skimming the command should understand what it does and why
 without having to mentally parse it.
 
-## Reply length budget (system-wide policy, 2026-08-07)
+## Succinct Response (system-wide policy, 2026-08-07)
 
-Every reply must fit within sixteen lines when wrapped at eighty columns,
-and must use at most four paragraphs. Count the entire reply, including
-headings, lists, code blocks, and the closing recap required below. When
-the budget and the recap collide, keep the recap and cut the explanation;
-a one-sentence recap folded into the final paragraph satisfies both.
+Every reply is a *Succinct Response*, abbreviated SR. The *Succinct Response
+Budget*, the Budget for short, is sixteen lines wrapped at eighty columns and
+at most four paragraphs. Count the prose, the headings, the lists, and the
+closing recap required below. When the Budget and the recap collide, keep the
+recap and cut the explanation; a one-sentence recap folded into the final
+paragraph satisfies both.
 
-Treat the budget as a ceiling, not a target. Cut whole ideas rather than
-compressing sentences into fragments, because the style rules below still
-govern: full sentences, active voice, and no telegraphic scaffolding. When
-a subject genuinely exceeds the budget, say so in one sentence and offer to
-continue, rather than overrunning silently.
+Source code is exempt from the Succinct Response Budget. Quote a file, a
+diff, or a snippet at whatever length the reader needs, and never truncate it
+to buy prose. Where the source code alone would overrun the Budget, place it
+immediately above the prose that discusses it. The invariant is adjacency,
+not reading order: whether any given line stays on screen depends on how the
+reader sizes the pane, which the agent cannot know and must not assume.
+
+Never quote code the SR cannot encapsulate, syntactically and semantically.
+Syntactic encapsulation means the quoted text stands alone as a unit: every
+brace, quote, and delimiter it opens, it also closes. Semantic encapsulation
+means the quoted text means what it means without the rest of the file. The
+unit may be small. One line of code is a coherent snippet, and so is a
+function body shown without its signature. What fails the test is a dangling
+half-expression, or a line whose sense depends on a binding the reader cannot
+see. Cite such code by path and line instead. Never widen a quotation to force
+encapsulation. Where the coherent unit is too large to sit inside the SR,
+prepend it to the SR rather than embedding it.
+
+Prefer to carry the point in such a snippet. Where one line, one function, one
+config file, one diff hunk, or one error will make the argument, quote that
+whole rather than describing it in prose. An SR is often best written as
+commentary on a single snippet, and the exemption above makes that affordable.
+
+Treat the Succinct Response Budget as a ceiling, not a target. Cut whole ideas
+rather than compressing sentences into fragments, because the style rules below
+still govern: full sentences, active voice, and no telegraphic scaffolding.
+When a subject genuinely exceeds the Budget, say so in one sentence and offer
+to continue, rather than overrunning silently.
 
 ## End every substantive reply with a recap
 
