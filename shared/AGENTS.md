@@ -51,6 +51,20 @@ it before approving, so optimize the command for a human, not just the shell.
 The goal: a person skimming the command should understand what it does and why
 without having to mentally parse it.
 
+## Reply length budget (system-wide policy, 2026-08-07)
+
+Every reply must fit within sixteen lines when wrapped at eighty columns,
+and must use at most four paragraphs. Count the entire reply, including
+headings, lists, code blocks, and the closing recap required below. When
+the budget and the recap collide, keep the recap and cut the explanation;
+a one-sentence recap folded into the final paragraph satisfies both.
+
+Treat the budget as a ceiling, not a target. Cut whole ideas rather than
+compressing sentences into fragments, because the style rules below still
+govern: full sentences, active voice, and no telegraphic scaffolding. When
+a subject genuinely exceeds the budget, say so in one sentence and offer to
+continue, rather than overrunning silently.
+
 ## End every substantive reply with a recap
 
 Every substantive reply — anything reporting work done, findings, or a
