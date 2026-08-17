@@ -55,17 +55,20 @@ without having to mentally parse it.
 
 Every reply is a *Succinct Response*, abbreviated SR. The *Succinct Response
 Budget*, the Budget for short, is sixteen lines wrapped at eighty columns and
-at most four paragraphs. Count the prose, the headings, the lists, and the
+at most three paragraphs. Count the prose, the headings, the lists, and the
 closing recap required below. When the Budget and the recap collide, keep the
 recap and cut the explanation; a one-sentence recap folded into the final
 paragraph satisfies both.
 
 Source code is exempt from the Succinct Response Budget. Quote a file, a
 diff, or a snippet at whatever length the reader needs, and never truncate it
-to buy prose. Where the source code alone would overrun the Budget, place it
-immediately above the prose that discusses it. The invariant is adjacency,
-not reading order: whether any given line stays on screen depends on how the
-reader sizes the pane, which the agent cannot know and must not assume.
+to buy prose. Prefer to carry the point in the snippet itself: where one line,
+one function, one config file, one diff hunk, or one error will make the
+argument, quote that whole rather than describing it in prose. Where the source
+code alone would overrun the Budget, place it immediately above the prose that
+discusses it. The invariant is adjacency, not reading order: whether any given
+line stays on screen depends on how the reader sizes the pane, which the agent
+cannot know and must not assume.
 
 Never quote code the SR cannot encapsulate, syntactically and semantically.
 Syntactic encapsulation means the quoted text stands alone as a unit: every
@@ -78,10 +81,14 @@ see. Cite such code by path and line instead. Never widen a quotation to force
 encapsulation. Where the coherent unit is too large to sit inside the SR,
 prepend it to the SR rather than embedding it.
 
-Prefer to carry the point in such a snippet. Where one line, one function, one
-config file, one diff hunk, or one error will make the argument, quote that
-whole rather than describing it in prose. An SR is often best written as
-commentary on a single snippet, and the exemption above makes that affordable.
+Every quoted snippet carries its provenance (system-wide rule, 2026-08-17).
+Write the path from the repository root on its own line, immediately above the
+snippet, outside the fence. Add the line number or range when the file is long
+enough that the reader would otherwise search for the passage. Do this for every
+snippet without exception, including a single line, a diff hunk, an error, or a
+config file, and including code quoted from a dependency rather than the
+repository under work. A snippet without a path costs the reader the context
+that makes it an argument.
 
 Treat the Succinct Response Budget as a ceiling, not a target. Cut whole ideas
 rather than compressing sentences into fragments, because the style rules below
@@ -215,6 +222,23 @@ have to install it to run the code.
 - Never name a file `mod.rs`. Use the Rust 2018 layout: a module with
   children lives in `<name>.rs` beside its `<name>/` directory. This applies
   to every file created or renamed, in every repo.
+- Never introduce a trait object without my explicit consent (system-wide rule,
+  2026-08-17). This covers every spelling: `dyn Trait`, `Box<dyn Trait>`,
+  `&dyn Trait`, `Arc<dyn Trait>`, and a trait object behind a type alias. Reach
+  for a generic parameter, an `impl Trait` position, or an enum over the known
+  implementors instead. Where you judge a trait object genuinely necessary, stop
+  and ask, naming the alternatives you rejected and why. Existing trait objects
+  in code you touch stay as they are; this rule governs what you add.
+- Prefer partial imports, with use sites reading `mod_name::ItemName`
+  (system-wide rule, 2026-08-14). Import an item's enclosing module with
+  `use`, then qualify the item by that one module segment at every use
+  site: `exit_pool::Reservation`, never a bare `Reservation` (which hides
+  the item's domain) and never an inline full path like
+  `crate::correspondent::pool::exit_pool::Reservation` (which buries the
+  name). Enum variants follow the same shape one level down: import the
+  enum and write `ExitNodeHealthVerdict::Proven`. Deviate only where the
+  qualified form is impossible (trait methods brought into scope by `use`)
+  or where a prelude-level item (`Vec`, `Option`) has no domain to name.
 
 ## Tooling preferences
 
