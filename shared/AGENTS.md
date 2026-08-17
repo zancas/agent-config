@@ -170,18 +170,23 @@ keep only the rules above.
   repo's canonical glossary terms where they exist.
 - Break a cluster of more than three nouns into prepositional phrases.
 
-## Documentation in code (system-wide policy, 2026-07-29; amended 2026-08-05)
+## Documentation in code (system-wide policy, 2026-07-29; amended 2026-08-05, 2026-08-07, and 2026-08-09)
 
-Only doc-test-tested code goes in doc-comments, with one exception. A
-doc-comment may also carry at most one plain sentence of prose, and
-that sentence must not reference ADRs, issues, or any other document.
-Implementation changes SHOULD include *checked* doc-tests where
-feasible — examples the toolchain actually compiles and runs
-(`cargo test --doc`; never `ignore` or `no_run`). Beyond the
-one-sentence allowance, NO OTHER COMMENTS: longer prose doc-comments,
-inline `//` commentary, and module headers are added only during
-review, as their own change; they are never included in
-implementation.
+Doc-comments are unconstrained by programming-language semantics, so
+their prose easily makes imprecise assertions that no compiler will
+catch (a 2026-08-07 review found one asserting "every candidate"
+where the code launches a bounded width). The hard rule (2026-08-09):
+every item doc-comment (`///`) is exactly one sentence — enforced in
+implementation and review alike, with no exceptions. That sentence
+must not reference ADRs, issues, or any other document. Where
+feasible prefer *checked* doc-tests instead — examples the toolchain
+actually compiles and runs (`cargo test --doc`; never `ignore` or
+`no_run`) — because an executable example cannot drift from the code
+the way prose can. Module headers (`//!`) and inline `//` commentary
+are added only during review, as their own change; they are never
+included in implementation. Test doc-comments following a repo's
+ratified convention (e.g. HYPOTHESIS falsifiers) keep that
+convention's shape.
 
 ## Scripting language preference
 
