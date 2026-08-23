@@ -14,10 +14,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/grill-session-start.rs"
-          },
-          {
-            "type": "command",
             "command": "~/.claude/hooks/rename-zellij-pane.rs"
           }
         ]
