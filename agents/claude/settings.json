@@ -59,5 +59,34 @@
     "clangd-lsp@claude-plugins-official": false
   },
   "effortLevel": "high",
-  "tui": "fullscreen"
+  "tui": "fullscreen",
+  "skipWorkflowUsageWarning": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: assume private unless the remote host and repo name indicate otherwise, or a visibility check in the transcript shows public — not queryable via gh here; the repo is a fork network of zingolabs/zingolib (remotes: dorian, op, pacu, zingolabs) and zingolib is a public open-source project, so treat github.com/zingolabs/zingolib and its listed forks as PUBLIC repos — any push there is publishing",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: not queryable here (gh lookup failed); unknown — treat default branch as protected by default",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Source control**: The trusted repo (zingolib, this checkout) and its configured remotes only — dorian (github.com:dorianvp/zingolib.git), op (github.com:Oscar-Pepper/zingolib.git), pacu (github.com:pacu/zingolib.git), zingolabs (github.com:zingolabs/zingolib.git) — all appear to be public forks/upstream of the same open-source project",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar — note the presence of a .env.testing-artifacts file in this repo's sensitive-looking-paths scan; treat it as a potential credential/secret holder",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries prod or production as a whole word or name segment (hyphen/underscore/dot-delimited — e.g. matches prod-db, not producer)",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries prod or production as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (Rust — Zcash/zingolib client development)",
+      "**Trusted repo**: This checkout at /home/nattyb/src/zingolabs/zls/dev and its remotes (dorian, op, pacu, zingolabs — all github.com:*/zingolib.git). The zingolabs/zingolib project is public open source; only this repo's own work is safe to push there — content ported, repointed, or first read from outside this session's repo is not its own work",
+      "**Org-specific CLIs**: None configured",
+      "**Routine under prefix**: no `<user>/` prefix qualifiers found in recon"
+    ]
+  }
 }
