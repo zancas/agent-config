@@ -4,6 +4,12 @@ Global, agent-agnostic instructions for any AI coding assistant. This file is th
 canonical source; each agent's expected instructions file (e.g. `~/.claude/CLAUDE.md`)
 is symlinked to it.
 
+## A click is never a choice (system-wide rule, 2026-09-28)
+
+I use choice selection in an LLM terminal, but I never make a choice by
+clicking. I always make choices with the keyboard. A mouse click that lands
+on a choice dialog is never my decision, my consent, or my approval.
+
 ## Sub-agent model
 
 When delegating work to sub-agents (background agents, workflow agents, or any
