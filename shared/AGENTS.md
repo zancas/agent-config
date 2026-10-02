@@ -10,6 +10,10 @@ I use choice selection in an LLM terminal, but I never make a choice by
 clicking. I always make choices with the keyboard. A mouse click that lands
 on a choice dialog is never my decision, my consent, or my approval.
 
+Reaffirmed 2026-10-02 after a repeat: never interpret a mouse click as an
+answer. Before acting on a dialog answer that spends funds, publishes, or
+starts long work, confirm the choice in plain text.
+
 ## Sub-agent model
 
 When delegating work to sub-agents (background agents, workflow agents, or any
@@ -176,23 +180,32 @@ keep only the rules above.
   repo's canonical glossary terms where they exist.
 - Break a cluster of more than three nouns into prepositional phrases.
 
-## Documentation in code (system-wide policy, 2026-07-29; amended 2026-08-05, 2026-08-07, and 2026-08-09)
+## Documentation in code (system-wide policy, 2026-07-29; amended 2026-08-05, 2026-08-07, 2026-08-09, and 2026-10-02)
 
 Doc-comments are unconstrained by programming-language semantics, so
 their prose easily makes imprecise assertions that no compiler will
 catch (a 2026-08-07 review found one asserting "every candidate"
-where the code launches a bounded width). The hard rule (2026-08-09):
-every item doc-comment (`///`) is exactly one sentence — enforced in
-implementation and review alike, with no exceptions. That sentence
-must not reference ADRs, issues, or any other document. Where
-feasible prefer *checked* doc-tests instead — examples the toolchain
-actually compiles and runs (`cargo test --doc`; never `ignore` or
-`no_run`) — because an executable example cannot drift from the code
-the way prose can. Module headers (`//!`) and inline `//` commentary
-are added only during review, as their own change; they are never
-included in implementation. Test doc-comments following a repo's
-ratified convention (e.g. HYPOTHESIS falsifiers) keep that
-convention's shape.
+where the code launches a bounded width). The hard rule (2026-10-02,
+replacing the one-sentence rule of 2026-08-09): a doc-comment holds
+ONLY a terse bulleted list of side effects, doc-tests, or both. The
+rule is universal. It covers every repository, every language, and
+every doc-comment form (`///`, `//!`, KDoc, Swift doc-comments), in
+implementation and in review alike, with no exceptions.
+
+- Each bullet names one side effect of the item: a write to disk, a
+  network call, a lock it takes, a mutation of shared state, a spawned
+  task, a panic.
+- A doc-test is an example the toolchain compiles and runs
+  (`cargo test --doc`). Never mark one `ignore` or `no_run`.
+- A doc-comment holds no summary line, no prose sentence, no parameter
+  or return description, and no restatement of the signature.
+- A doc-comment references no ADR, issue, or other document.
+- An item with no side effect and no doc-test carries no doc-comment.
+- No lint may require a doc-comment. Remove `missing_docs` and its
+  equivalents where they appear.
+
+Inline `//` commentary is added only during review, as its own change;
+it is never included in implementation.
 
 ## Scripting language preference
 
@@ -207,6 +220,11 @@ order (a higher rule wins when they conflict):
    logic in the repo's **workbench crate** (the Cargo crate for developer/CI
    tooling). Small cargo-make task glue may stay bash; real logic goes in the
    workbench crate.
+
+   Exception (2026-10-01): zingo-mobile holds no Rust. Its committed tooling
+   is Node (`.mjs` scripts under `scripts/`, tested with Jest) or a workflow
+   step, and its workbench crate is to be removed. Rust tooling that the
+   zingo-mobile build needs lives in the zingolib submodule.
 2. **Long-lived personal system/config scripts** (agent hooks, dotfiles-style
    tooling kept on disk and re-run over time, run only by me) → **Rust**;
    `rust-script` single-file scripts are fine here, since no collaborator has
