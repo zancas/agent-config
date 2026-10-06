@@ -122,6 +122,16 @@ without scrolling back. The recap states:
 If the reply was interrupted or the work is partially applied, the recap
 must say exactly what is applied, what is verified, and what is neither.
 
+## Name a pull request by number and title (system-wide rule, 2026-10-06)
+
+Whenever a reply mentions a pull request, write its number together with
+its title, as in `PR #2864 "feat(workbench)!: build the Binding Layer on
+the toolchain rust-toolchain.toml pins"`. A bare number tells the reader
+nothing without a lookup, and a bare title does not identify the PR.
+The rule covers every mention: the first one in a reply, the recap, and
+any reply that reports a push, a review, or a merge. Fetch the title with
+`gh pr view <number> --json title` when it is not already in context.
+
 ## Report a session role beside the model
 
 Every agent session maintains a "role" — a short kebab-case phrase, at
