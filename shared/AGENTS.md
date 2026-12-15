@@ -24,8 +24,8 @@ task.
 ## Git worktree placement
 
 Create every git worktree as a sibling directory of the repository's
-existing checkouts (for zaino: `/home/nattyb/src/zingolabs/zainos/<name>`
-beside `dev/`), never under `/tmp`, a session scratchpad, or any other
+existing checkouts (for zingod: `/home/nattyb/src/zingolabs/zingods/<name>`
+beside `zingod/`), never under `/tmp`, a session scratchpad, or any other
 temporary filesystem. Temporary filesystems defeat `git worktree move`
 (cross-device link errors), vanish on reboot, and hide in-progress work
 from the user. Name the directory after the branch or purpose
